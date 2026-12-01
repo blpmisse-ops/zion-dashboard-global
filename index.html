@@ -543,6 +543,24 @@ const DATA = {
   "Ubatuba": {
     "2026-11":{sunS:537,sunN:2},
   },
+  /* Beirute (Libano) nao e' um campus com cultos: e' UM link so', com 18
+     pessoas, rodando o ano inteiro (Breno, 01/12/2026). Por isso so' tem
+     links/plinks, e CULTO_EXCECOES zera o domingo esperado em todo 2026 —
+     sem isso o 'desde' de janeiro faria o dash cobrar 48 domingos que nunca
+     existiram. plinks e' media semanal, entao 18 e' o numero do link, nao a soma. */
+  "Beirute": {
+    "2026-01":{links:1,plinks:18},
+    "2026-02":{links:1,plinks:18},
+    "2026-03":{links:1,plinks:18},
+    "2026-04":{links:1,plinks:18},
+    "2026-05":{links:1,plinks:18},
+    "2026-06":{links:1,plinks:18},
+    "2026-07":{links:1,plinks:18},
+    "2026-08":{links:1,plinks:18},
+    "2026-09":{links:1,plinks:18},
+    "2026-10":{links:1,plinks:18},
+    "2026-11":{links:1,plinks:18},
+  },
   "Mil\u00e3o": {
     "2026-09":{sunS:116,sunN:3,vol:26,links:1},
     "2026-10":{sunS:150,sunN:4,raiz:14,vol:28,ig:3004,yt:0,bap:0,links:1},
@@ -4913,7 +4931,7 @@ const CAMPUS_CONFIG={
      existe; a pergunta vai no ciclo seguinte, como foi com Portimao e Milao.
      Ubatuba: out/2026 (Breno, 17/11/2026). Beirute segue sem data e sem dado,
      por isso fica em dezembro. */
-  'Beirute':         {desde:'2026-12'},
+  'Beirute':         {desde:'2026-01'},
   'Ubatuba':         {desde:'2026-10'},
   /* Orlando saiu de sem:['bap'] em 18/11/2026. A isencao estava errada: o
      batismo-aguas.csv do MAC10 traz Orlando em TODOS os meses de 2026
@@ -4984,6 +5002,9 @@ function expectedSundays(ym){
    Portimao nem Cascais — as quatro participam da mesma VDS (Nathalia,
    26/09/2026). Quito teve VDS propria em 31/05 (Pr Rene, 30/09/2026). */
 const CULTO_EXCECOES={
+  /* Beirute e' um link, nao um campus com culto de domingo. Zero em todo 2026
+     (Breno, 01/12/2026) para o 'desde' de janeiro nao virar 48 pendencias falsas. */
+  'Beirute':{'2026-01':0,'2026-02':0,'2026-03':0,'2026-04':0,'2026-05':0,'2026-06':0,'2026-07':0,'2026-08':0,'2026-09':0,'2026-10':0,'2026-11':0,'2026-12':0},
   /* Milão entrou com 13/09 como primeiro domingo exportado; 06/09 e' anterior
      a' serie e nao se cobra. A data do primeiro culto segue a confirmar. */
   'Milão':{'2026-09':3},
