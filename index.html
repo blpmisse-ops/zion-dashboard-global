@@ -4337,6 +4337,30 @@ function PageLocal({lockedLocId=null}){
 }
 
 /* ═══ PAGE: CULTOS */
+/* ═══ QUANTOS CULTOS RODAM, PELO DADO E NAO PELO CADASTRO
+   O PRED_DATA tem um campo 'cultos' fixo, de uma linha por campus. Mas a
+   quantidade MUDA no ano: Lisboa rodou 2 cultos (09:00+17:00) de janeiro a
+   agosto e abriu o terceiro (11:30) em setembro, todo domingo desde entao;
+   Santiago foi 1, virou 2 de abril a junho e voltou para 1 em julho. Um numero
+   fixo no cadastro nao conta isso, e e' ele que multiplica as cadeiras na conta
+   de ocupacao. Aqui a conta vem do RAW_HORA, que e' presenca hora a hora: o
+   numero de horarios lancados num domingo E' o numero de cultos daquele
+   domingo. Retorna null para quem nao tem hora a hora (Beirute, por exemplo).
+   (Breno, 02/12/2026: "temos que entender qtos cultos rodam".) */
+function cultosPorDomingo(locId,months){
+  const h=RAW_HORA[locId]; if(!h) return null;
+  const ns=Object.keys(h).filter(d=>!months||months.includes(d.slice(0,7)))
+    .sort().map(d=>Object.keys(h[d]).length).filter(n=>n>0);
+  if(!ns.length) return null;
+  return{media:ns.reduce((a,b)=>a+b,0)/ns.length, min:Math.min(...ns),
+         max:Math.max(...ns), n:ns.length, ultimo:ns[ns.length-1]};
+}
+/* "3×" quando nao variou no periodo, "2,2×" quando variou — a media esconderia
+   a mudanca se fosse arredondada para inteiro. */
+function fmtCultos(c){
+  if(!c) return '—';
+  return (c.min===c.max?String(c.min):c.media.toFixed(1).replace('.',','))+'×';
+}
 function PageCultos(){
   const campusLock=React.useContext(CampusCtx);
   const [period,setPeriod]=useState('2026-YTD');
@@ -4535,15 +4559,19 @@ function PageCultos(){
               <th style={{textAlign:'right',color:C.teal,padding:'4px 6px',borderBottom:'1px solid '+tealA(0.3)}}>Média Dom. — {PERIODS[period]?.label}</th>
               <th style={{textAlign:'right',color:C.teal,padding:'4px 6px',borderBottom:'1px solid '+tealA(0.3)}}>Média Dom. — {PERIODS[prev]?.label||'—'}</th>
               <th style={{textAlign:'right',color:C.teal,padding:'4px 6px',borderBottom:'1px solid '+tealA(0.3)}}>Variação</th>
+              <th style={{textAlign:'center',color:C.teal,padding:'4px 6px',borderBottom:'1px solid '+tealA(0.3)}}>Cultos/Dom</th>
               <th style={{textAlign:'center',color:C.teal,padding:'4px 6px',borderBottom:'1px solid '+tealA(0.3)}}>Selo</th>
             </tr></thead>
             <tbody>
-              {locRows.map(r=>{const t=getTier(r.cur);return(
+              {locRows.map(r=>{const t=getTier(r.cur);const cul=cultosPorDomingo(r.loc.id,months);return(
                 <tr key={r.loc.id} style={{borderBottom:'1px solid '+tealA(0.08)}}>
                   <td style={{padding:'4px 6px',color:C.cream}}>{r.loc.flag} {r.loc.name}</td>
                   <td style={{padding:'4px 6px',textAlign:'right',fontWeight:700,color:C.cream}}>{fmt(r.cur)}</td>
                   <td style={{padding:'4px 6px',textAlign:'right',color:ink('#aaa')}}>{r.prv!==null?fmt(r.prv):'—'}</td>
                   <td style={{padding:'4px 6px',textAlign:'right'}}><DeltaBadge d={r.d}/></td>
+                  <td style={{padding:'4px 6px',textAlign:'center',color:C.cream,fontWeight:600}}
+                      title={cul?(cul.min===cul.max?cul.min+' culto(s) em todos os '+cul.n+' domingos do periodo':'variou de '+cul.min+' a '+cul.max+' nos '+cul.n+' domingos do periodo; hoje sao '+cul.ultimo):'sem presenca hora a hora'}>
+                    {fmtCultos(cul)}</td>
                   <td style={{padding:'4px 6px',textAlign:'center'}}><span style={{background:t.color,color:t.text,padding:'1px 6px',borderRadius:8,fontSize:9,fontWeight:700}}>{t.name}</span></td>
                 </tr>
               );})}
