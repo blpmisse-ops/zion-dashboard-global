@@ -314,11 +314,12 @@ const PRIMEIRO_CULTO={
   'Vit\u00f3ria':     '2026-03-01',
   'Cascais':     '2026-03-15',
   'Portim\u00e3o':    '2026-03-22',
-  /* Zion Online: o primeiro culto foi 26/03/2026, com 103 devices (grupo
-     "Church Planting"). Ele existiu e por isso entra aqui como historico, mas
-     marco ficou fora da SERIE de presenca por decisao do Breno (03/11/2026) —
-     as duas coisas convivem: a data e' historico, a media e' metrica. */
-  'Zion Online': '2026-03-26',
+  /* Zion Online nasceu em ABRIL/2020 (Breno, 02/12/2026) — a igreja online da
+     pandemia. O que havia aqui antes era '2026-03-26', o primeiro culto do
+     formato atual (103 devices, grupo "Church Planting"); isso e' o reinicio
+     como campus, nao o nascimento. A data nao governa cobranca nem serie: quem
+     faz isso e' o desde:'2026-04' do CAMPUS_CONFIG, que continua intacto. */
+  'Zion Online': '2020-04',
 
   /* Milao: 13/09/2026, confirmado pela Andrea Sakagute Caetano por e-mail em
      07/11/2026. E' o mesmo primeiro domingo que o MAC10 exporta — nao havia
@@ -422,11 +423,12 @@ function fasePorRegra(locId){
   if(meses<24) return 'consolidacao';
   return 'maturidade';
 }
-/* A Zion Online fica fora da conta de fases por decisao do Breno (04/11/2026).
-   Planta\u00e7\u00e3o e maturidade sao categorias de igreja fisica; ela e' outra contagem,
-   como ja' acontece na soma de domingo (FORA_DO_GLOBAL). A DATA do primeiro
-   culto dela continua aparecendo, porque data e' historico. */
-const FORA_DA_FASE=new Set(['Zion Online']);
+/* VAZIO desde 02/12/2026. A exclusao antiga da Zion Online (Breno, 04/11/2026)
+   se justificava por ser "outra contagem, como ja' acontece na soma de domingo
+   (FORA_DO_GLOBAL)" — com FORA_DO_GLOBAL vazio o argumento cai, e com
+   nascimento em abr/2020 ela e' Maturidade por regra. Reverter = devolver
+   'Zion Online' ao Set. */
+const FORA_DA_FASE=new Set([]);
 function faseDe(locId){
   if(FORA_DA_FASE.has(locId)) return null;
   const k=FASE[locId]||fasePorRegra(locId);
@@ -488,7 +490,19 @@ function locsVis(){ return LOC_LOCK?LOCS.filter(l=>l.id===LOC_LOCK):LOCS; }
    fora do Ranking e da Visao Global. Continua inteira na pagina dela, em
    Cultos, na ZAO e no Controle de Dados. Quem entra com a senha da propria
    localidade continua vendo tudo — ali nao ha' consolidado a sujar. */
-const FORA_DO_GLOBAL=new Set(['Zion Online']);
+/* VAZIO desde 02/12/2026: o Breno pediu a Zion Online dentro da visao global
+   ("Adicione Zion Online na visao global de cultos e etc"). A ressalva acima
+   continua verdadeira — device nao e' pessoa — mas a decisao e' dele. O Set
+   fica no lugar para reverter com uma palavra: basta devolver 'Zion Online'. */
+const FORA_DO_GLOBAL=new Set([]);
+/* ═══ NAO CELEBRA NO DOMINGO
+   Isto nao e' consolidado: e' o eixo X. O grafico "Presenca Total por Domingo"
+   soma por DATA, e a Zion Online celebra na quinta (30/04, 02/06, 02/07, 06/08,
+   03/09, 15/10, 05/11). Dentro do global ela criava 7 barras novas de ~170 ao
+   lado de domingos de ~19.000, e o extremos() pintava essas barras como o pior
+   domingo do periodo — numero falso num grafico que se chama "por Domingo".
+   Ela entra em tudo o que e' media e total; so' nao entra neste eixo de datas. */
+const SEM_DOMINGO=new Set(['Zion Online']);
 function locsGlobal(){ return LOC_LOCK?locsVis():LOCS.filter(l=>!FORA_DO_GLOBAL.has(l.id)); }
 
 /* ═══ PERIODS */
@@ -4391,9 +4405,9 @@ function PageCultos(){
       {/* Weekly Sunday attendance global */}
       {(()=>{
         const wkMap={};
-        /* aggLocs, nao filtLocs: a Zion Online celebra na quinta e a soma
-           aqui e' por data de domingo. */
-        aggLocs.forEach(loc=>{
+        /* SEM_DOMINGO fora: a soma aqui e' por data de domingo e a Zion Online
+           celebra na quinta — ver o comentario do Set. */
+        aggLocs.filter(l=>!SEM_DOMINGO.has(l.id)).forEach(loc=>{
           (RAW_CULTOS[loc.id]||[]).filter(e=>months.includes(e.d.slice(0,7))).forEach(e=>{
             wkMap[e.d]=(wkMap[e.d]||0)+e.v;
           });
