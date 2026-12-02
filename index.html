@@ -100,6 +100,7 @@ const TEMAS={
     /* Tinta dos seis geracionais. Aqui sao as cores originais, pensadas para
        brilhar sobre o verde escuro. */
     gen:{lumen:'#5BC4BF',rise:'#78C47A',flow:'#D4AF37',vox:'#078780',ekl:'#A8A9AD',diam:'#89CFF0'},
+    online:'#89CFF0',
   },
   claro:{
     bg:'#FCFCEB', bgTop:'#FFFFFF', bgAlt:'#F2F3E4', bgSlide:'#FBFBEF',
@@ -116,6 +117,7 @@ const TEMAS={
        matiz: Lumen e Vox continuam os dois teais, Rise verde, Flow ouro,
        Eklektos cinza, Diamantes azul. */
     gen:{lumen:'#0E7C77',rise:'#36753F',flow:'#8B6914',vox:'#04534E',ekl:'#5A5E62',diam:'#1A6690'},
+    online:'#1A6690',
   },
 };
 const C={};
@@ -503,6 +505,15 @@ const FORA_DO_GLOBAL=new Set([]);
    domingo do periodo — numero falso num grafico que se chama "por Domingo".
    Ela entra em tudo o que e' media e total; so' nao entra neste eixo de datas. */
 const SEM_DOMINGO=new Set(['Zion Online']);
+/* ═══ COR PROPRIA
+   A Zion Online entra no consolidado desde 02/12/2026, mas a presenca dela e'
+   DEVICE conectado, nao pessoa. A cor propria e' o aviso visual que substituiu
+   a exclusao (Breno, 02/12/2026): o numero soma, e quem le ve na hora que
+   aquela barra e' de outra natureza. O azul e' o mesmo de Diamantes, que ja'
+   passa de 4.5:1 de contraste nos dois temas. Recebe NOME, nao id, porque e'
+   assim que os graficos por localidade chegam aqui. */
+const COR_PROPRIA={'Zion Online':'online'};
+function corDaLoc(nome){ const k=COR_PROPRIA[nome]; return k?C[k]:null; }
 function locsGlobal(){ return LOC_LOCK?locsVis():LOCS.filter(l=>!FORA_DO_GLOBAL.has(l.id)); }
 
 /* ═══ PERIODS */
@@ -3973,6 +3984,13 @@ function PageGlobal(){
     return(
       <Card>
         <ChartTitle>{label} — {selLocs.length===locsGlobal().length?'Todas as Localidades':`${selLocs.length} Localidades Selecionadas`}</ChartTitle>
+        {/* A cor sozinha nao explica nada: a legenda so' aparece quando a barra
+            de outra cor esta' no grafico. */}
+        {data.some(d=>corDaLoc(d.name))&&
+          <p style={{fontSize:10,color:C.teal,marginTop:-8,marginBottom:6}}>
+            <span style={{display:'inline-block',width:8,height:8,borderRadius:2,background:C.online,marginRight:5}}/>
+            Zion Online mede <strong>devices conectados</strong>, nao pessoas — por isso a cor propria.
+          </p>}
         <ResponsiveContainer width="100%" height={360}>
           <BarChart data={data} margin={{top:22,right:8,bottom:50,left:55}}>
             <CartesianGrid strokeDasharray="3 3" stroke={tealA(0.12)}/>
@@ -3980,9 +3998,10 @@ function PageGlobal(){
             <YAxis domain={[0,'auto']} tick={{fill:C.teal,fontSize:11}} axisLine={false} tickLine={false} tickFormatter={v=>v.toLocaleString('pt-BR')} width={55}/>
             <Tooltip content={<TT/>}/>
             <Bar isAnimationActive={false} dataKey={dataKey} name={label} fill={color||C.teal} radius={[3,3,0,0]}>
-              {data.map((_,i)=>{
+              {data.map((d,i)=>{
                 const opacity=Math.max(0.45, 1-i*0.035);
-                return <Cell key={i} fill={i===0?C.sage:C.teal} opacity={opacity}/>;
+                const propria=corDaLoc(d.name);
+                return <Cell key={i} fill={propria||(i===0?C.sage:C.teal)} opacity={propria?1:opacity}/>;
               })}
               <LabelList dataKey={dataKey} position="top" style={{fill:C.cream,fontSize:11}} formatter={v=>v.toLocaleString('pt-BR')}/>
             </Bar>
@@ -4500,7 +4519,7 @@ function PageCultos(){
             <YAxis type="category" dataKey="name" tick={{fill:C.cream,fontSize:11}} axisLine={false} tickLine={false} width={110}/>
             <Tooltip content={<TT/>}/>
             <Bar isAnimationActive={false} dataKey="val" name="Média por Domingo" radius={[0,3,3,0]}>
-              {locRows.map((_,i)=><Cell key={i} fill={i===0?C.sage:C.teal}/>)}
+              {locRows.map((r,i)=><Cell key={i} fill={corDaLoc(r.loc.name)||(i===0?C.sage:C.teal)}/>)}
               <LabelList dataKey="val" position="right" style={{fill:C.cream,fontSize:11}} formatter={v=>v.toLocaleString('pt-BR')}/>
             </Bar>
           </BarChart>
