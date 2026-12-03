@@ -7910,7 +7910,6 @@ function PagePredios(){
           <table style={{width:'100%',borderCollapse:'collapse',fontSize:11}}>
             <thead><tr>
               <th style={{textAlign:'left',padding:'7px 8px',color:C.teal,borderBottom:'1px solid '+tealA(0.3),whiteSpace:'nowrap'}}>Campus</th>
-              <th style={{textAlign:'left',padding:'7px 8px',color:C.teal,borderBottom:'1px solid '+tealA(0.3)}}>Prédio</th>
               <th style={{textAlign:'center',padding:'7px 8px',color:'#8B6914',borderBottom:'1px solid '+tealA(0.3)}}>Cadeiras</th>
               <th style={{textAlign:'center',padding:'7px 8px',color:C.ouro,borderBottom:'1px solid '+tealA(0.3)}}>Cultos/Dom</th>
               <th style={{textAlign:'center',padding:'7px 8px',color:C.ouro,borderBottom:'1px solid '+tealA(0.3)}}>Cap. Total</th>
@@ -7923,7 +7922,6 @@ function PagePredios(){
               {rows.map(r=>(
                 <tr key={r.loc.id} style={{borderBottom:'1px solid '+tealA(0.08)}}>
                   <td style={{padding:'5px 8px',color:C.cream,whiteSpace:'nowrap'}}>{r.loc.flag} {r.loc.name}</td>
-                  <td style={{padding:'5px 8px',color:ink('#aaa'),fontSize:10}}>{r.pred.name}</td>
                   <td style={{padding:'5px 8px',textAlign:'center',color:'#8B6914',fontWeight:600}}>{(r.pred.seats||0).toLocaleString('pt-BR')}</td>
                   <td style={{padding:'5px 8px',textAlign:'center',color:C.ouro,fontWeight:700}}>{r.pred.cultos||1}×</td>
                   <td style={{padding:'5px 8px',textAlign:'center',fontWeight:700,color:C.ouro}}>{r.pred.cap.toLocaleString('pt-BR')}</td>
