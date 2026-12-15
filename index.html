@@ -5010,8 +5010,12 @@ function PageTaxas(){
 const CAMPUS_CONFIG={
   'Santos':          {sem:['zao','yt']},
   'Jundiaí':         {sem:['zao','yt']},
-  'SJCampos':        {sem:['bap','raiz','zao','vol'], monthlyCulto:true},
-  'Vitória':         {sem:['bap','raiz','zao','vol'], monthlyCulto:true},
+  /* SJCampos passou a ter culto TODA SEMANA em 01/11/2026 e Vitoria em
+     dezembro (Breno, 15/12/2026). Ate' la' as duas eram mensais. O
+     'semanalDesde' guarda a virada: sem ele o dash continuaria esperando 1
+     culto por mes e um domingo nao lancado nunca viraria pendencia. */
+  'SJCampos':        {sem:['bap','raiz','zao','vol'], monthlyCulto:true, semanalDesde:'2026-11'},
+  'Vitória':         {sem:['bap','raiz','zao','vol'], monthlyCulto:true, semanalDesde:'2026-12'},
   /* Portimao: cobranca total por decisao do usuario (09/09/2026), mas o 1o culto
      oficial foi em 22/03/2026 (Nathalia, 17/09) — antes disso nao existe dado.
      IBZAO ainda nao implantado na localidade. */
@@ -5158,6 +5162,10 @@ function expectedSundaysForLoc(locId,ym){
   if(exc!==undefined) return exc;
   const cfg=CAMPUS_CONFIG[locId];
   if(cfg?.monthlyCulto){
+    /* Plantacao que vira semanal para de ser mensal a partir do mes marcado.
+       Fica ANTES do cobraMesFechado e DEPOIS do CULTO_EXCECOES: excecao de
+       mes especifico continua mandando mais que a regra geral. */
+    if(cfg.semanalDesde && ym>=cfg.semanalDesde) return expectedSundays(ym);
     /* A data do culto da Zion Online muda de mes para mes: quinta em abril,
        terca em junho, terceira quinta em outubro. Nao da' para prever se o
        do mes em curso ja' aconteceu, e cobrar no dia 3 um culto marcado
