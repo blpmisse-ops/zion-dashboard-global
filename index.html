@@ -7920,13 +7920,19 @@ const PRED_DATA={
   'Portimão':       {cultos:1,tier:'SILVER',  name:'Sede Portimão'},
   'Cascais':        {cultos:1,tier:'HOTEL',   name:'Sede Cascais'},
   'Quito':          {cultos:3,tier:'GOLD',    name:'Sede Quito'},
-  'Cuenca':         {cultos:1,tier:'SILVER',  name:'Sede Cuenca'},
+  'Cuenca':         {cultos:1,tier:'SILVER',  name:'Sede Cuenca', seats:150},
   'Santiago':       {cultos:1,tier:'SILVER',  name:'Sede Santiago'},
   'Miami':          {cultos:1,tier:'SILVER',  name:'Sede Miami'},
   'Orlando':        {cultos:1,tier:'SILVER',  name:'Sede Orlando'},
 };
 /* seats derivado do tier; cap total = seats × cultos */
-Object.values(PRED_DATA).forEach(d=>{d.seats=TIER_SEATS[d.tier]||0;d.cap=d.seats*d.cultos;});
+/* O TIER_SEATS e' um chute por faixa: SILVER vale 300 para todo mundo. Quando
+   se sabe a lotacao REAL do predio, ela vem declarada em 'seats' na propria
+   linha e manda — o tier fica so' como rotulo e como fallback de quem ainda
+   nao teve o numero levantado. Cuenca comporta 150 (Breno, 15/12/2026), metade
+   do que o SILVER presumia. Recife, Campinas, Quito, Lisboa e Ribeirao Preto
+   seguem no numero do tier, ainda por conferir. */
+Object.values(PRED_DATA).forEach(d=>{if(d.seats==null)d.seats=TIER_SEATS[d.tier]||0;d.cap=d.seats*d.cultos;});
 function PagePredios(){
   const campusLock=React.useContext(CampusCtx);
   const [period,setPeriod]=useState('2026-YTD');
