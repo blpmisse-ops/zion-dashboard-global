@@ -487,27 +487,27 @@ function SeloFase({locId,size='normal'}){
 let LOC_LOCK=null;
 function locsVis(){ return LOC_LOCK?LOCS.filter(l=>l.id===LOC_LOCK):LOCS; }
 /* ═══ FORA DO CONSOLIDADO GLOBAL
-   A Zion Online mede presenca em DEVICES conectados, nao em pessoas. Somar
-   device com pessoa no numero de rede daria um total falso, entao ela fica
+   A Zion Online mede presenca em ACESSOS UNICOS no Zoom, nao em gente sentada
+   num predio. Somar os dois no numero global daria um total falso, entao ela fica
    fora do Ranking e da Visao Global. Continua inteira na pagina dela, em
    Cultos, na ZAO e no Controle de Dados. Quem entra com a senha da propria
    localidade continua vendo tudo — ali nao ha' consolidado a sujar. */
 /* VAZIO desde 02/12/2026: o Breno pediu a Zion Online dentro da visao global
    ("Adicione Zion Online na visao global de cultos e etc"). A ressalva acima
-   continua verdadeira — device nao e' pessoa — mas a decisao e' dele. O Set
+   continua verdadeira — acesso nao e' pessoa — mas a decisao e' dele. O Set
    fica no lugar para reverter com uma palavra: basta devolver 'Zion Online'. */
 const FORA_DO_GLOBAL=new Set([]);
 /* ═══ NAO CELEBRA NO DOMINGO
    Isto nao e' consolidado: e' o eixo X. O grafico "Presenca Total por Domingo"
-   soma por DATA, e a Zion Online celebra na quinta (30/04, 02/06, 02/07, 06/08,
-   03/09, 15/10, 05/11). Dentro do global ela criava 7 barras novas de ~170 ao
+   soma por DATA, e a Zion Online celebra fora de domingo (30/04, 02/06, 02/07,
+   06/08, 03/09, 15/10, 05/11, 08/12). Dentro do global ela criava 8 barras ao
    lado de domingos de ~19.000, e o extremos() pintava essas barras como o pior
    domingo do periodo — numero falso num grafico que se chama "por Domingo".
    Ela entra em tudo o que e' media e total; so' nao entra neste eixo de datas. */
 const SEM_DOMINGO=new Set(['Zion Online']);
 /* ═══ COR PROPRIA
    A Zion Online entra no consolidado desde 02/12/2026, mas a presenca dela e'
-   DEVICE conectado, nao pessoa. A cor propria e' o aviso visual que substituiu
+   acesso unico no Zoom, nao pessoa num predio. A cor propria e' o aviso que substituiu
    a exclusao (Breno, 02/12/2026): o numero soma, e quem le ve na hora que
    aquela barra e' de outra natureza. O azul e' o mesmo de Diamantes, que ja'
    passa de 4.5:1 de contraste nos dois temas. Recebe NOME, nao id, porque e'
@@ -1287,7 +1287,14 @@ const DATA = {
     "2026-11":{sunS:628,sunN:2,links:9,ig:5848,yt:0},
   },
   "Zion Online": {
-    /* DEVICES conectados, nao pessoas. Um culto por mes, a partir de abril.
+    /* ACESSOS UNICOS do relatorio de participantes do Zoom (Breno, 16/12/2026).
+       Ate' aqui a serie guardava a contagem CRUA de conexoes: o Zoom abre uma
+       linha por entrada, entao quem cai e volta aparece tres, quatro vezes e o
+       numero inchava (08/12: 529 linhas). Agora cada pessoa conta uma vez so'.
+       Toda a serie de 2026 foi reescrita de uma vez; nao da' para comparar com
+       um print antigo do dash. O culto de 05/11 e' o unico que ficou no numero
+       velho — o relatorio daquele mes nao foi exportado.
+       Um culto por mes, a partir de abril.
        links: 15 em todos os meses de 2026 (Breno, 03/11/2026). O export do
        MAC10 traz os links da Online sempre como 0 e nao serve de fonte; o
        numero vem do proprio Breno, e e' constante no ano.
@@ -1297,14 +1304,15 @@ const DATA = {
     "2026-01":{links:15},
     "2026-02":{links:15},
     "2026-03":{links:15},
-    "2026-04":{sunS:172,sunN:1,zao:71,links:15},
+    "2026-04":{sunS:117,sunN:1,zao:71,links:15},
     "2026-05":{zao:71,links:15},
-    "2026-06":{sunS:173,sunN:1,zao:71,links:15},
-    "2026-07":{sunS:136,sunN:1,zao:71,links:15},
-    "2026-08":{sunS:217,sunN:1,zao:63,links:15},
-    "2026-09":{sunS:191,sunN:1,zao:63,links:15},
-    "2026-10":{sunS:189,sunN:1,links:15,zao:65},
+    "2026-06":{sunS:129,sunN:1,zao:71,links:15},
+    "2026-07":{sunS:88,sunN:1,zao:71,links:15},
+    "2026-08":{sunS:124,sunN:1,zao:63,links:15},
+    "2026-09":{sunS:134,sunN:1,zao:63,links:15},
+    "2026-10":{sunS:127,sunN:1,links:15,zao:65},
     "2026-11":{sunS:174,sunN:1,links:15,zao:65},
+    "2026-12":{sunS:108,sunN:1,links:15},
   },
 };
 const RAW_CULTOS = {
@@ -3465,13 +3473,14 @@ const RAW_CULTOS = {
     {d:"2026-11-29",v:530},
   ],
   "Zion Online": [
-    {d:"2026-04-30",v:172},
-    {d:"2026-06-02",v:173},
-    {d:"2026-07-02",v:136},
-    {d:"2026-08-06",v:217},
-    {d:"2026-09-03",v:191},
-    {d:"2026-10-15",v:189},
+    {d:"2026-04-30",v:117},
+    {d:"2026-06-02",v:129},
+    {d:"2026-07-02",v:88},
+    {d:"2026-08-06",v:124},
+    {d:"2026-09-03",v:134},
+    {d:"2026-10-15",v:127},
     {d:"2026-11-05",v:174},
+    {d:"2026-12-08",v:108},
   ],
 };
 const PUL_DATA = [{"campus": "São Paulo", "proj": 679937, "mensal": 56661, "compromissos": 2544, "ticket": 22.27, "dizimistas": 2291, "eng": 1.11}, {"campus": "Lisboa", "proj": 115330, "mensal": 9611, "compromissos": 309, "ticket": 31.1, "dizimistas": 142, "eng": 2.18}, {"campus": "Campinas", "proj": 90055, "mensal": 7505, "compromissos": 458, "ticket": 16.39, "dizimistas": 137, "eng": 3.34}, {"campus": "Recife", "proj": 62781, "mensal": 5232, "compromissos": 436, "ticket": 12.0, "dizimistas": 275, "eng": 1.59}, {"campus": "Quito", "proj": 51379, "mensal": 4282, "compromissos": 201, "ticket": 21.3, "dizimistas": 167, "eng": 1.2}, {"campus": "Ribeirão Preto", "proj": 39206, "mensal": 3267, "compromissos": 235, "ticket": 13.9, "dizimistas": 21, "eng": 11.19}, {"campus": "Santos", "proj": 30109, "mensal": 2509, "compromissos": 150, "ticket": 16.73, "dizimistas": 38, "eng": 3.95}, {"campus": "Vale do Ribeira", "proj": 17496, "mensal": 1458, "compromissos": 130, "ticket": 11.22, "dizimistas": 24, "eng": 5.42}, {"campus": "Maceió", "proj": 15240, "mensal": 1270, "compromissos": 97, "ticket": 13.09, "dizimistas": 120, "eng": 0.81}, {"campus": "Porto", "proj": 12065, "mensal": 1005, "compromissos": 38, "ticket": 26.46, "dizimistas": 39, "eng": 0.97}, {"campus": "Santiago", "proj": 6308, "mensal": 526, "compromissos": 32, "ticket": 16.43, "dizimistas": 31, "eng": 1.03}];
@@ -4030,7 +4039,7 @@ function PageGlobal(){
         {data.some(d=>corDaLoc(d.name))&&
           <p style={{fontSize:10,color:C.teal,marginTop:-8,marginBottom:6}}>
             <span style={{display:'inline-block',width:8,height:8,borderRadius:2,background:C.online,marginRight:5}}/>
-            Zion Online mede <strong>devices conectados</strong>, nao pessoas — por isso a cor propria.
+            Zion Online mede <strong>acessos unicos no Zoom</strong>, nao presenca num predio — por isso a cor propria.
           </p>}
         <ResponsiveContainer width="100%" height={360}>
           <BarChart data={data} margin={{top:22,right:8,bottom:50,left:55}}>
@@ -6301,13 +6310,14 @@ const RAW_HORA={
     "2026-11-29":{"10:00":530},
   },
   "Zion Online":{
-    "2026-04-30":{"20:00":172},
-    "2026-06-02":{"20:00":173},
-    "2026-07-02":{"20:00":136},
-    "2026-08-06":{"20:00":217},
-    "2026-09-03":{"20:00":191},
-    "2026-10-15":{"20:00":189},
+    "2026-04-30":{"20:00":117},
+    "2026-06-02":{"20:00":129},
+    "2026-07-02":{"20:00":88},
+    "2026-08-06":{"20:00":124},
+    "2026-09-03":{"20:00":134},
+    "2026-10-15":{"20:00":127},
     "2026-11-05":{"20:00":174},
+    "2026-12-08":{"20:00":108},
   },
 };
 /* Geracionais por data. A chave g52 e' o nome antigo; o geracional se chama
@@ -9107,7 +9117,7 @@ function rxIndices(locId){
 }
 /* Mediana entre as localidades que tem o indice — a media seria puxada por SP. */
 function rxMediana(campo,filtro){
-  /* LOCS cru incluiria a Zion Online, cujas razoes tem device no denominador:
+  /* LOCS cru incluiria a Zion Online, cujas razoes tem acesso no denominador:
      em 03/11/2026 ela sozinha empurrou a mediana de IBZAO de 19.2% para
      20.7% e mudou o texto comparativo de todas as outras localidades. */
   const v=LOCS.filter(l=>!FORA_DO_GLOBAL.has(l.id)).filter(l=>!filtro||filtro(l.id)).map(l=>rxIndices(l.id)[campo])
