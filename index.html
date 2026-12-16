@@ -1292,8 +1292,14 @@ const DATA = {
        linha por entrada, entao quem cai e volta aparece tres, quatro vezes e o
        numero inchava (08/12: 529 linhas). Agora cada pessoa conta uma vez so'.
        Toda a serie de 2026 foi reescrita de uma vez; nao da' para comparar com
-       um print antigo do dash. O culto de 05/11 e' o unico que ficou no numero
-       velho — o relatorio daquele mes nao foi exportado.
+       um print antigo do dash.
+       05/11 = 113 saiu de um corte mais fino, feito aqui sobre o CSV: 110 nomes
+       distintos + 3 anonimos. O Zoom grava 'Nome atual (Nome original)' quando
+       a pessoa se renomeia no meio do culto, e quem conta pelo nome visivel
+       duplica essas pessoas (eram 6 em 05/11). As linhas 'Usuario do Zoom' nao
+       tem nome: as 5 de 05/11 valem 3 porque tres estavam no ar ao mesmo tempo.
+       A conta zoom02@ e' a transmissao e fica fora. Os outros sete cultos NAO
+       passaram por esse corte — vieram prontos do Breno e ficam como estao.
        Um culto por mes, a partir de abril.
        links: 15 em todos os meses de 2026 (Breno, 03/11/2026). O export do
        MAC10 traz os links da Online sempre como 0 e nao serve de fonte; o
@@ -1311,7 +1317,7 @@ const DATA = {
     "2026-08":{sunS:124,sunN:1,zao:63,links:15},
     "2026-09":{sunS:134,sunN:1,zao:63,links:15},
     "2026-10":{sunS:127,sunN:1,links:15,zao:65},
-    "2026-11":{sunS:174,sunN:1,links:15,zao:65},
+    "2026-11":{sunS:113,sunN:1,links:15,zao:65},
     "2026-12":{sunS:108,sunN:1,links:15},
   },
 };
@@ -3479,7 +3485,7 @@ const RAW_CULTOS = {
     {d:"2026-08-06",v:124},
     {d:"2026-09-03",v:134},
     {d:"2026-10-15",v:127},
-    {d:"2026-11-05",v:174},
+    {d:"2026-11-05",v:113},
     {d:"2026-12-08",v:108},
   ],
 };
@@ -6316,7 +6322,7 @@ const RAW_HORA={
     "2026-08-06":{"20:00":124},
     "2026-09-03":{"20:00":134},
     "2026-10-15":{"20:00":127},
-    "2026-11-05":{"20:00":174},
+    "2026-11-05":{"20:00":113},
     "2026-12-08":{"20:00":108},
   },
 };
